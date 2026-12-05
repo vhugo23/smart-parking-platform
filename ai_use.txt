@@ -1,0 +1,280 @@
+AI USE – SMARTPARK SMART PARKING PLATFORM
+CIS 4374 – Information Systems Project Management
+
+This file contains the questions asked in the process of completing this project and the AI tool used to answer all of them was Claude.
+
+Question 1: How do I distinguish functional requirements from non-functional requirements for a smart parking system?
+
+AI Answer:
+Functional requirements describe what a system does, while non-functional requirements describe how well the system must perform.
+
+For SmartPark:
+- Functional: Allow drivers to reserve available parking spaces, process payments, and view occupancy on a map.
+- Non-functional: Support 5,000 concurrent users, maintain 99.5% uptime, and refresh availability within 30 seconds.
+
+A good functional requirement identifies a specific capability. A good non-functional requirement establishes a measurable performance or quality target.
+
+Question 2: How can I make sure my software requirements are specific and testable?
+
+AI Answer:
+Use measurable acceptance criteria rather than broad descriptions.
+
+For example, instead of writing "The system should update parking availability quickly," write "The system shall refresh parking availability within 30 seconds of receiving an occupancy update."
+
+This allows the QA team to verify whether the requirement has been satisfied.
+
+For SmartPark, requirements such as preventing double-booking should also have explicit test cases involving simultaneous reservation attempts.
+
+Question 3: What is the purpose of use cases if I already have functional requirements?
+
+AI Answer:
+Functional requirements establish what the system must do, while use cases explain how users interact with the system to accomplish specific goals.
+
+For instance, FR8 requires SmartPark to support reservations without double-booking.
+
+The corresponding reservation use case describes the driver's actions, including selecting a garage, choosing a parking window, confirming payment, and receiving confirmation.
+
+Use cases help developers understand workflows and help QA engineers derive realistic test scenarios.
+
+2. WORK BREAKDOWN STRUCTURE AND SPRINT PLANNING
+
+Question 4: What is the difference between a Work Breakdown Structure and a product backlog?
+
+AI Answer:
+A Work Breakdown Structure (WBS) organizes the complete project into manageable deliverables and work packages.
+
+A product backlog organizes the work into prioritized items that can be implemented during development.
+
+For example:
+- WBS: Parking Availability & Reservations → Reservation System.
+- Product backlog: Implement a reservation engine that prevents double-booking (SCRUM-33).
+
+The WBS helps establish overall project scope, while the backlog supports iterative development and sprint planning.
+
+Question 5: How should I decide which features belong in the first Scrum sprint?
+
+AI Answer:
+Prioritize foundational features, dependencies, and the smallest useful end-to-end workflow.
+
+For SmartPark, authentication and basic parking availability are strong Sprint 1 candidates because later functionality depends on users being able to access the platform and view parking information.
+
+Reservations, payments, and analytics can follow in subsequent sprints.
+
+The goal should be a working increment rather than completing as many unrelated tasks as possible.
+
+Question 6: How can I identify dependencies between different development teams?
+
+AI Answer:
+Start by identifying which features require work from multiple teams.
+
+For example, SmartPark's live availability map depends on:
+1. The Backend team receiving occupancy information.
+2. The Mapping team displaying the garage locations.
+3. The Web and Mobile teams integrating the map into their interfaces.
+4. The QA team testing the complete workflow.
+
+Document these dependencies during sprint planning, establish shared interface contracts, and regularly review blockers during cross-team meetings.
+
+This reduces the likelihood that one team's delay prevents another from progressing.
+
+3. RISK AND QUALITY MANAGEMENT
+
+Question 7: How do I prioritize project risks using probability and impact?
+
+AI Answer:
+A common approach is to score each risk by multiplying its probability by its impact.
+
+Risk Score = Probability × Impact
+
+For example, SmartPark identifies legacy payment integration as having a probability score of 4 and impact score of 5.
+
+Its risk score would be 4 × 5 = 20.
+
+This makes it a high-priority risk requiring early attention.
+
+The team could mitigate the risk by testing the payment integration early, communicating with the city's technical representatives, and reserving additional integration time.
+
+Question 8: What's the difference between Quality Assurance and Quality Control?
+
+AI Answer:
+Quality Assurance focuses on preventing defects, while Quality Control focuses on identifying defects.
+
+For SmartPark:
+Quality Assurance:
+- Peer reviews of requirements.
+- Pull-request reviews.
+- Definition of Done.
+- Continuous integration procedures.
+
+Quality Control:
+- Testing reservation workflows.
+- Load testing with 5,000 users.
+- Accessibility testing.
+- Payment integration testing.
+
+Both are necessary. Strong QA reduces the number of defects introduced, while QC verifies whether the completed system satisfies requirements.
+
+Question 9: How should a project manager respond when an important integration takes longer than expected?
+
+AI Answer:
+First, determine how the delay affects dependent tasks and the critical path.
+
+Next, evaluate possible responses such as adjusting task sequencing, reallocating resources, using schedule buffers, or deferring lower-priority features.
+
+For SmartPark, legacy payment integration is particularly important because reservations depend on successfully processing payments.
+
+The project manager should protect security and compliance requirements rather than rushing payment implementation to meet the original deadline.
+
+4. BUDGETING AND RESOURCE MANAGEMENT
+
+Question 10: Why would bottom-up cost estimation be appropriate for SmartPark?
+
+AI Answer:
+Bottom-up estimation calculates individual resource and activity costs before combining them into an overall project budget.
+
+It is appropriate for SmartPark because the project has identifiable roles, estimated labor hours, hourly rates, infrastructure expenses, integration costs, and compliance activities.
+
+For example, a developer working 600 hours at $80 per hour would cost 600 × $80 = $48,000.
+
+After estimating individual labor and non-labor expenses, the project can add overhead and contingency reserves.
+
+This creates a budget that is easier to explain and revise than a single high-level estimate.
+
+Question 11: How should I determine an appropriate contingency reserve?
+
+AI Answer:
+A contingency reserve accounts for identified risks that may increase project costs.
+
+The amount should reflect the probability and potential financial consequences of those risks.
+
+For SmartPark, legacy payment integration, compliance assessments, and occupancy sensor integration introduce uncertainty.
+
+A 15% contingency reserve provides financial flexibility, although a more rigorous estimate would calculate expected monetary values for individual risks.
+
+The reserve should be tracked separately so the project team can explain when and why it is used.
+
+Question 12: How do I create a RACI matrix without assigning too many people accountability?
+
+AI Answer:
+RACI identifies four responsibilities:
+- Responsible: Performs the work.
+- Accountable: Owns the final outcome.
+- Consulted: Provides input.
+- Informed: Receives updates.
+
+As a best practice, each deliverable should have one clearly accountable role, although multiple people may be responsible for completing the work.
+
+For example, the Technical Lead may be accountable for system architecture while developers are responsible for implementation and DevOps is consulted.
+
+This reduces confusion about ownership and decision-making authority.
+
+5. STAKEHOLDER AND COMMUNICATION MANAGEMENT
+
+Question 13: How can I use a power-interest grid to create a stakeholder communication strategy?
+
+AI Answer:
+A power-interest grid categorizes stakeholders according to their influence over the project and how strongly they are affected by it.
+
+For SmartPark:
+- High power, high interest: City transportation officials and garage operators should be managed closely.
+- High power, low interest: Payment providers and compliance bodies should be kept satisfied.
+- Low power, high interest: Drivers should be kept informed and involved in user feedback.
+- Low power, low interest: Stakeholders with limited involvement can receive less frequent updates.
+
+This helps avoid treating every stakeholder as though they need the same information or meeting frequency.
+
+Question 14: Why is communication more difficult as a project team grows?
+
+AI Answer:
+As a team grows, the number of potential communication relationships increases.
+
+The formula is C = N(N-1)/2.
+
+For 16 people: C = 16(15)/2 = 120.
+
+This means 120 potential communication channels exist if everyone communicates directly with everyone else.
+
+SmartPark's proposed communication structure uses team leads and coordinating roles to simplify communication.
+
+Instead of requiring every developer to attend every discussion, team leads can communicate dependencies and decisions during scheduled cross-team meetings.
+
+This improves coordination, although it does not eliminate the need for direct technical collaboration.
+
+6. TECHNICAL DESIGN AND SYSTEM RELIABILITY
+
+Question 15: How can a parking reservation system prevent two people from reserving the same space simultaneously?
+
+AI Answer:
+The reservation system must handle concurrent requests safely.
+
+A database transaction can protect the booking operation so that two conflicting reservations cannot both succeed.
+
+For example, the backend could:
+1. Receive a reservation request.
+2. Check whether the requested space is available for the selected time window.
+3. Acquire the appropriate database lock or enforce a database-level conflict constraint.
+4. Create the reservation only if no conflicting reservation exists.
+5. Commit the transaction and return confirmation.
+
+The availability check and reservation creation must be coordinated atomically. Simply checking availability in application code is insufficient because another request could reserve the same space before the first operation finishes.
+
+Question 16: What should SmartPark do if a garage occupancy sensor stops working?
+
+AI Answer:
+SmartPark should support a fallback mechanism so a single faulty sensor does not make the entire platform unusable.
+
+Possible safeguards include detecting stale sensor readings, notifying garage operators, and allowing authorized staff to manually update space statuses.
+
+Manual changes should be recorded in an audit log, including the user, timestamp, previous status, and new status.
+
+This supports SmartPark's requirement for manual occupancy updates while maintaining accountability.
+
+Question 17: How can SmartPark support online payments without storing customers' credit card information?
+
+AI Answer:
+SmartPark can integrate with a payment provider that supports tokenization.
+
+Instead of storing raw card details, the application receives a payment token or provider reference that can be used to process the authorized transaction.
+
+This reduces exposure to sensitive payment data.
+
+However, tokenization alone does not guarantee PCI-DSS compliance. The entire payment integration, data flow, access controls, and relevant infrastructure must be assessed against applicable requirements.
+
+7. PROJECT CLOSURE AND LESSONS LEARNED
+
+Question 18: How should I evaluate whether a project was successful if it finished late but remained under budget?
+
+AI Answer:
+Project success should be evaluated across multiple dimensions rather than focusing exclusively on deadlines.
+
+Consider schedule performance, budget performance, scope delivery, quality, stakeholder satisfaction, and the value delivered.
+
+For SmartPark, the closure report describes a project that finished one week late while spending $697,700 against a $739,910 approved budget.
+
+That represents a favorable variance of $42,210 against the approved budget.
+
+The late delivery remains a schedule shortfall, but meeting critical requirements and completing acceptance testing are also important indicators of project performance.
+
+Question 19: What lessons can a project manager learn from discovering missing backlog items during development?
+
+AI Answer:
+Missing backlog items often indicate gaps in requirements traceability.
+
+For example, a requirement may exist in the Software Requirements Specification but not appear as a user story in the product backlog.
+
+To reduce this problem, the team can create a requirements traceability matrix connecting:
+
+Requirement → Use Case → WBS Deliverable → Backlog Item → Test Case
+
+Reviewing this matrix during sprint planning helps identify missing work before implementation begins.
+
+Question 20: How can lessons learned be turned into practical improvements for future projects?
+
+AI Answer:
+Lessons learned should produce changes in future project processes, not just document what went wrong.
+
+For SmartPark, useful improvements include conducting early proofs of concept for legacy integrations, establishing measurable non-functional acceptance criteria before development, maintaining requirements traceability, and scheduling compliance reviews early.
+
+Each improvement should have an owner and a point in the project lifecycle when it will be applied.
+
+This helps turn retrospective findings into repeatable project management practices.
